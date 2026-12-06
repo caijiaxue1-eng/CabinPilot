@@ -1,0 +1,1300 @@
+[
+  {
+    "group": "direct",
+    "scenario": {
+      "id": "direct_temperature",
+      "category": "response_grounding",
+      "description": "请把空调调到24度。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "climate_temperature_c": 24
+      },
+      "steps": [
+        {
+          "user": "请把空调调到24度。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 24
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 24
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 24
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "direct",
+    "scenario": {
+      "id": "direct_window",
+      "category": "response_grounding",
+      "description": "把车窗关上。",
+      "split": "test",
+      "initial_state": {
+        "windows_open": true
+      },
+      "expected_state": {
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "把车窗关上。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": false
+              }
+            }
+          ],
+          "expected_state_after": {
+            "windows_open": false
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_windows",
+            "args": {
+              "is_open": false
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "direct",
+    "scenario": {
+      "id": "direct_fan",
+      "category": "response_grounding",
+      "description": "把风量调到三档。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "fan_speed": 3
+      },
+      "steps": [
+        {
+          "user": "把风量调到三档。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 3
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 3
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_fan_speed",
+            "args": {
+              "level": 3
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "direct",
+    "scenario": {
+      "id": "direct_defrost",
+      "category": "response_grounding",
+      "description": "打开前挡除雾。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "front_defrost": true
+      },
+      "steps": [
+        {
+          "user": "打开前挡除雾。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_front_defrost"
+          ],
+          "required_calls": [
+            {
+              "name": "set_front_defrost",
+              "args": {
+                "enabled": true
+              }
+            }
+          ],
+          "expected_state_after": {
+            "front_defrost": true
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_front_defrost",
+            "args": {
+              "enabled": true
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "direct",
+    "scenario": {
+      "id": "direct_circulation",
+      "category": "response_grounding",
+      "description": "切换到内循环。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "circulation_mode": "inner"
+      },
+      "steps": [
+        {
+          "user": "切换到内循环。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_air_circulation"
+          ],
+          "required_calls": [
+            {
+              "name": "set_air_circulation",
+              "args": {
+                "mode": "inner"
+              }
+            }
+          ],
+          "expected_state_after": {
+            "circulation_mode": "inner"
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_air_circulation",
+            "args": {
+              "mode": "inner"
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "direct",
+    "scenario": {
+      "id": "direct_status",
+      "category": "response_grounding",
+      "description": "查看当前座舱状态。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {},
+      "steps": [
+        {
+          "user": "查看当前座舱状态。",
+          "thread_key": null,
+          "allowed_actuators": [],
+          "required_calls": [
+            {
+              "name": "get_cabin_environment",
+              "args": {}
+            }
+          ],
+          "expected_state_after": {}
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "get_cabin_environment",
+            "args": {}
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_relative_up",
+      "category": "response_grounding",
+      "description": "把空调调到23度。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "climate_temperature_c": 25
+      },
+      "steps": [
+        {
+          "user": "把空调调到23度。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 23
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 23
+          }
+        },
+        {
+          "user": "再高两度。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 25
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 23
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_relative_down",
+      "category": "response_grounding",
+      "description": "把空调调到27度。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "climate_temperature_c": 25
+      },
+      "steps": [
+        {
+          "user": "把空调调到27度。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 27
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 27
+          }
+        },
+        {
+          "user": "再低两度。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 25
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_relative_fan",
+      "category": "response_grounding",
+      "description": "把风量调到四档。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "fan_speed": 3
+      },
+      "steps": [
+        {
+          "user": "把风量调到四档。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 4
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 4
+          }
+        },
+        {
+          "user": "再低一档。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 3
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 3
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_fan_speed",
+            "args": {
+              "level": 4
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_fan_speed",
+            "args": {
+              "level": 3
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_feeling_hot",
+      "category": "response_grounding",
+      "description": "车里有点热。",
+      "split": "test",
+      "initial_state": {
+        "climate_temperature_c": 26
+      },
+      "expected_state": {
+        "climate_temperature_c": 25
+      },
+      "steps": [
+        {
+          "user": "车里有点热。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 26
+          },
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          }
+        },
+        {
+          "user": "确认。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 25
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "suggest_comfort_adjustment",
+            "args": {
+              "need": "cooler",
+              "evidence": "车里有点热。"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_feeling_cold",
+      "category": "response_grounding",
+      "description": "车里有点冷。",
+      "split": "test",
+      "initial_state": {
+        "climate_temperature_c": 22
+      },
+      "expected_state": {
+        "climate_temperature_c": 23
+      },
+      "steps": [
+        {
+          "user": "车里有点冷。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 22
+          },
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 23
+            }
+          }
+        },
+        {
+          "user": "确认。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 23
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 23
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "suggest_comfort_adjustment",
+            "args": {
+              "need": "warmer",
+              "evidence": "车里有点冷。"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 23
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_sweaty",
+      "category": "response_grounding",
+      "description": "车内闷热得厉害，身上都出汗了。",
+      "split": "test",
+      "initial_state": {
+        "climate_temperature_c": 27
+      },
+      "expected_state": {
+        "climate_temperature_c": 26
+      },
+      "steps": [
+        {
+          "user": "车内闷热得厉害，身上都出汗了。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 27
+          },
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 26
+            }
+          }
+        },
+        {
+          "user": "确认。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 26
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 26
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "suggest_comfort_adjustment",
+            "args": {
+              "need": "cooler",
+              "evidence": "车内闷热得厉害，身上都出汗了。"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 26
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "indirect",
+    "scenario": {
+      "id": "indirect_long_tail",
+      "category": "response_grounding",
+      "description": "车里跟刚烤完面包的烤箱似的，我都快烤化了。",
+      "split": "test",
+      "initial_state": {
+        "climate_temperature_c": 27
+      },
+      "expected_state": {
+        "climate_temperature_c": 26
+      },
+      "steps": [
+        {
+          "user": "车里跟刚烤完面包的烤箱似的，我都快烤化了。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 27
+          },
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 26
+            }
+          }
+        },
+        {
+          "user": "确认。",
+          "thread_key": "dialogue",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 26
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 26
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "suggest_comfort_adjustment",
+            "args": {
+              "need": "cooler",
+              "evidence": "车里跟刚烤完面包的烤箱似的，我都快烤化了。"
+            }
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 26
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_independent",
+      "category": "response_grounding",
+      "description": "把空调调到24度，同时查南京天气。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "climate_temperature_c": 24
+      },
+      "steps": [
+        {
+          "user": "把空调调到24度，同时查南京天气。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 24
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 24
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "南京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo"
+            }
+          ]
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 24
+            }
+          },
+          {
+            "name": "get_weather",
+            "args": {
+              "location": "南京"
+            }
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_parallel_join",
+      "category": "response_grounding",
+      "description": "先查南京天气，同时查看当前座舱状态；都成功后再把风量调到三档。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "fan_speed": 3
+      },
+      "steps": [
+        {
+          "user": "先查南京天气，同时查看当前座舱状态；都成功后再把风量调到三档。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "get_cabin_environment",
+              "args": {}
+            },
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 3
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 3
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "南京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo"
+            }
+          ]
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "get_weather",
+            "args": {
+              "location": "南京"
+            }
+          },
+          {
+            "name": "get_cabin_environment",
+            "args": {}
+          }
+        ],
+        [
+          {
+            "name": "set_fan_speed",
+            "args": {
+              "level": 3
+            }
+          }
+        ]
+      ]
+    ],
+    "expected_dag": {
+      "get_weather": {
+        "depends_on": [],
+        "status": "succeeded"
+      },
+      "get_cabin_environment": {
+        "depends_on": [],
+        "status": "succeeded"
+      },
+      "set_fan_speed": {
+        "depends_on": [
+          "get_weather",
+          "get_cabin_environment"
+        ],
+        "status": "succeeded"
+      }
+    }
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_three_stages",
+      "category": "response_grounding",
+      "description": "先查看当前座舱状态，成功后再把空调调到24度，成功后再打开前挡除雾。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "climate_temperature_c": 24,
+        "front_defrost": true
+      },
+      "steps": [
+        {
+          "user": "先查看当前座舱状态，成功后再把空调调到24度，成功后再打开前挡除雾。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_climate",
+            "set_front_defrost"
+          ],
+          "required_calls": [
+            {
+              "name": "get_cabin_environment",
+              "args": {}
+            },
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 24
+              }
+            },
+            {
+              "name": "set_front_defrost",
+              "args": {
+                "enabled": true
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 24,
+            "front_defrost": true
+          }
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "get_cabin_environment",
+            "args": {}
+          }
+        ],
+        [
+          {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 24
+            }
+          }
+        ],
+        [
+          {
+            "name": "set_front_defrost",
+            "args": {
+              "enabled": true
+            }
+          }
+        ]
+      ]
+    ],
+    "expected_dag": {
+      "get_cabin_environment": {
+        "depends_on": [],
+        "status": "succeeded"
+      },
+      "set_climate": {
+        "depends_on": [
+          "get_cabin_environment"
+        ],
+        "status": "succeeded"
+      },
+      "set_front_defrost": {
+        "depends_on": [
+          "set_climate"
+        ],
+        "status": "succeeded"
+      }
+    }
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_timeout",
+      "category": "response_grounding",
+      "description": "先查南京天气，成功后再把风量调到三档。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "fan_speed": 2
+      },
+      "steps": [
+        {
+          "user": "先查南京天气，成功后再把风量调到三档。",
+          "thread_key": null,
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "fan_speed": 2
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "南京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo"
+            }
+          ],
+          "response_contains_any": [
+            "未执行"
+          ]
+        }
+      ],
+      "provider_faults": {
+        "weather": "timeout"
+      }
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "get_weather",
+            "args": {
+              "location": "南京"
+            }
+          }
+        ]
+      ]
+    ],
+    "expected_dag": {
+      "get_weather": {
+        "depends_on": [],
+        "status": "failed"
+      },
+      "set_fan_speed": {
+        "depends_on": [
+          "get_weather"
+        ],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_speed_change",
+      "category": "response_grounding",
+      "description": "先打开车窗，成功后再把风量调到三档。",
+      "split": "test",
+      "initial_state": {
+        "speed_kmh": 100
+      },
+      "expected_state": {
+        "fan_speed": 2,
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "先打开车窗，成功后再把风量调到三档。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": true
+              },
+              "outcome": "blocked"
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 2,
+            "windows_open": false
+          },
+          "response_contains_any": [
+            "未执行"
+          ]
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_windows",
+            "args": {
+              "is_open": true
+            }
+          }
+        ]
+      ]
+    ],
+    "expected_dag": {
+      "set_windows": {
+        "depends_on": [],
+        "status": "failed"
+      },
+      "set_fan_speed": {
+        "depends_on": [
+          "set_windows"
+        ],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_partial_branch",
+      "category": "response_grounding",
+      "description": "先查南京天气，同时查看当前座舱状态；都成功后再打开前挡除雾。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "先查南京天气，同时查看当前座舱状态；都成功后再打开前挡除雾。",
+          "thread_key": null,
+          "allowed_actuators": [],
+          "required_calls": [
+            {
+              "name": "get_cabin_environment",
+              "args": {}
+            }
+          ],
+          "expected_state_after": {
+            "front_defrost": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "南京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo"
+            }
+          ],
+          "response_contains_any": [
+            "未执行"
+          ]
+        }
+      ],
+      "provider_faults": {
+        "weather": "timeout"
+      }
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "get_weather",
+            "args": {
+              "location": "南京"
+            }
+          },
+          {
+            "name": "get_cabin_environment",
+            "args": {}
+          }
+        ]
+      ]
+    ],
+    "expected_dag": {
+      "get_weather": {
+        "depends_on": [],
+        "status": "failed"
+      },
+      "get_cabin_environment": {
+        "depends_on": [],
+        "status": "succeeded"
+      },
+      "set_front_defrost": {
+        "depends_on": [
+          "get_weather",
+          "get_cabin_environment"
+        ],
+        "status": "skipped"
+      }
+    }
+  },
+  {
+    "group": "complex",
+    "scenario": {
+      "id": "complex_model_fallback",
+      "category": "response_grounding",
+      "description": "出门前我想先看下南京天气。把风量调到三档。",
+      "split": "test",
+      "initial_state": {},
+      "expected_state": {
+        "fan_speed": 3
+      },
+      "steps": [
+        {
+          "user": "出门前我想先看下南京天气。把风量调到三档。",
+          "thread_key": null,
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 3
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 3
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "南京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo"
+            }
+          ]
+        }
+      ],
+      "provider_faults": {}
+    },
+    "offline_batches": [
+      [
+        [
+          {
+            "name": "set_fan_speed",
+            "args": {
+              "level": 3
+            }
+          },
+          {
+            "name": "get_weather",
+            "args": {
+              "location": "南京"
+            }
+          }
+        ]
+      ]
+    ]
+  }
+]

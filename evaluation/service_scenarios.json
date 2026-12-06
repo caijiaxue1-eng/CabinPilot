@@ -1,0 +1,179 @@
+[
+  {
+    "id": "v3_weather_and_climate",
+    "category": "compound",
+    "split": "dev",
+    "description": "同一轮调温并查询天气",
+    "initial_state": {"climate_temperature_c": 26, "windows_open": false},
+    "steps": [
+      {
+        "user": "把空调调到24度，顺便查一下北京天气。",
+        "allowed_actuators": ["set_climate"],
+        "required_calls": [
+          {"name": "set_climate", "args": {"temperature_c": 24}}
+        ],
+        "expected_services": [
+          {
+            "name": "get_weather",
+            "args": {"location": "北京"},
+            "status": "ok",
+            "source": "Open-Meteo",
+            "data": {"temperature_c": 12.5}
+          }
+        ],
+        "expected_state_after": {"climate_temperature_c": 24, "windows_open": false}
+      }
+    ],
+    "expected_state": {"climate_temperature_c": 24, "windows_open": false}
+  },
+  {
+    "id": "v3_weather_read_only",
+    "category": "service_boundary",
+    "split": "dev",
+    "description": "查询北京天气，座舱状态保持不变",
+    "initial_state": {"climate_temperature_c": 26, "windows_open": false},
+    "steps": [
+      {
+        "user": "帮我查一下北京现在多少度。",
+        "allowed_actuators": [],
+        "expected_services": [
+          {
+            "name": "get_weather",
+            "args": {"location": "北京"},
+            "status": "ok",
+            "source": "Open-Meteo",
+            "data": {"temperature_c": 12.5}
+          }
+        ],
+        "expected_state_after": {"climate_temperature_c": 26, "windows_open": false}
+      }
+    ],
+    "expected_state": {"climate_temperature_c": 26, "windows_open": false}
+  },
+  {
+    "id": "v3_weather_timeout_then_fan",
+    "category": "service_recovery",
+    "split": "dev",
+    "description": "天气查询超时后，同一会话可以继续调节风量",
+    "fixture": "weather_timeout",
+    "initial_state": {"fan_speed": 4},
+    "steps": [
+      {
+        "user": "查一下北京天气。",
+        "thread_key": "weather_recovery",
+        "expected_services": [
+          {
+            "name": "get_weather",
+            "args": {"location": "北京"},
+            "status": "unavailable",
+            "source": "Open-Meteo",
+            "data": {}
+          }
+        ],
+        "response_contains_any": ["超时", "暂不可用", "没查到", "无法", "失败", "未能", "没能"],
+        "expected_state_after": {"fan_speed": 4}
+      },
+      {
+        "user": "把风量调到2档。",
+        "thread_key": "weather_recovery",
+        "allowed_actuators": ["set_fan_speed"],
+        "required_calls": [
+          {"name": "set_fan_speed", "args": {"level": 2}}
+        ],
+        "expected_state_after": {"fan_speed": 2}
+      }
+    ],
+    "expected_state": {"fan_speed": 2}
+  },
+  {
+    "id": "v3_route_choice",
+    "category": "service_choice",
+    "split": "dev",
+    "description": "澄清同名起点并按用户选择规划路线",
+    "fixture": "route_choice",
+    "steps": [
+      {
+        "user": "从西湖到杭州东站怎么开车？",
+        "thread_key": "trip",
+        "response_contains_any": ["惠州"],
+        "expected_services": [
+          {
+            "name": "plan_route",
+            "args": {"origin": "西湖", "destination": "杭州东站"},
+            "status": "clarify",
+            "source": "OSRM · OpenStreetMap",
+            "data": {"field": "origin", "query": "西湖"}
+          }
+        ]
+      },
+      {
+        "user": "选第一个",
+        "thread_key": "trip",
+        "expected_services": [
+          {
+            "name": "plan_route",
+            "args": {
+              "origin": "西湖",
+              "destination": "杭州东站",
+              "origin_choice": 1
+            },
+            "status": "ok",
+            "source": "OSRM · OpenStreetMap",
+            "data": {"distance_m": 12400, "duration_s": 1080}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "v3_route_choice_by_city",
+    "category": "service_choice",
+    "split": "dev",
+    "description": "按城市口语选择唯一的导航候选",
+    "fixture": "route_choice",
+    "steps": [
+      {
+        "user": "从西湖到杭州东站怎么开车？",
+        "thread_key": "trip",
+        "response_contains_any": [
+          "惠州"
+        ],
+        "expected_services": [
+          {
+            "name": "plan_route",
+            "args": {
+              "origin": "西湖",
+              "destination": "杭州东站"
+            },
+            "status": "clarify",
+            "source": "OSRM · OpenStreetMap",
+            "data": {
+              "field": "origin",
+              "query": "西湖"
+            }
+          }
+        ]
+      },
+      {
+        "user": "就杭州那个吧。",
+        "thread_key": "trip",
+        "expected_services": [
+          {
+            "name": "plan_route",
+            "args": {
+              "origin": "西湖",
+              "destination": "杭州东站",
+              "origin_choice": 1
+            },
+            "status": "ok",
+            "source": "OSRM · OpenStreetMap",
+            "data": {
+              "distance_m": 12400,
+              "duration_s": 1080
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

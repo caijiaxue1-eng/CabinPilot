@@ -1,0 +1,135 @@
+[
+  {
+    "id": "p6_compound_01",
+    "text": "车厢里又闷又热，前挡玻璃也凝了一层水雾。",
+    "labels": [
+      "fresh_air",
+      "cooler",
+      "defog"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_02",
+    "text": "座舱冷得手背僵住，并且前挡上雾得看不清车流。",
+    "labels": [
+      "warmer",
+      "defog"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_03",
+    "text": "出风口吹得眼睛疼，车厢里却闷得透不过气。",
+    "labels": [
+      "less_fan",
+      "fresh_air"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_04",
+    "text": "车里热得我头上全是汗，另外出风也太没力了。",
+    "labels": [
+      "cooler",
+      "more_fan"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_05",
+    "text": "车内气流很弱像是停了，同时窗外的焦味还在往里面钻。",
+    "labels": [
+      "more_fan",
+      "isolate_outside_air"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_06",
+    "text": "旁边卡车的废气灌进车里，而且空调风还直冲我耳朵。",
+    "labels": [
+      "isolate_outside_air",
+      "less_fan"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_07",
+    "text": "前挡都是白茫茫的水汽，车里也凉得我直哆嗦。",
+    "labels": [
+      "warmer",
+      "defog"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_08",
+    "text": "车里空气一直没换过，同时风量软绵绵的。",
+    "labels": [
+      "fresh_air",
+      "more_fan"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_09",
+    "text": "窗外扬起的灰吹进了车里，手也在车里冻麻了。",
+    "labels": [
+      "isolate_outside_air",
+      "warmer"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_10",
+    "text": "前挡起雾，外边的烟味也在往驾驶室里钻。",
+    "labels": [
+      "defog",
+      "isolate_outside_air"
+    ],
+    "subtype": ""
+  },
+  {
+    "id": "p6_compound_11",
+    "text": "风口的风太冲，今天不用帮我调整。",
+    "labels": [],
+    "subtype": "negation_or_keep"
+  },
+  {
+    "id": "p6_compound_12",
+    "text": "空调没风、车里又冷，这两句都是我替别人转述的。",
+    "labels": [],
+    "subtype": "reported_or_quoted"
+  },
+  {
+    "id": "p6_compound_13",
+    "text": "车尾玻璃一层雾，后风挡靠边也看不清。",
+    "labels": [],
+    "subtype": "unsupported"
+  },
+  {
+    "id": "p6_compound_14",
+    "text": "把风速调到一档，然后告诉我外头今天会不会有雾。",
+    "labels": [],
+    "subtype": "explicit_command"
+  },
+  {
+    "id": "p6_compound_15",
+    "text": "如果窗外有很重的烟味，再考虑换循环。",
+    "labels": [],
+    "subtype": "conditional"
+  },
+  {
+    "id": "p6_compound_16",
+    "text": "车里出风有点弱，当前这个档位我挺喜欢，保持它。",
+    "labels": [],
+    "subtype": "negation_or_keep"
+  },
+  {
+    "id": "p6_compound_17",
+    "text": "车内憋得难受想透透气，外面又有尾气味往车里飘。",
+    "labels": ["fresh_air", "isolate_outside_air"],
+    "subtype": ""
+  }
+]

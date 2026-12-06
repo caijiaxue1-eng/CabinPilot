@@ -1,0 +1,1765 @@
+{
+  "dev": [
+    {
+      "id": "research_v3_fan_weather",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "fan_speed": 1
+      },
+      "steps": [
+        {
+          "user": "把风量调到3档，顺便查一下北京天气。",
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 3
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 3
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "fan_speed": 3
+      }
+    },
+    {
+      "id": "research_v3_temp_weather",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "climate_temperature_c": 27
+      },
+      "steps": [
+        {
+          "user": "查一下北京的气温，同时把空调调到23度。",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 23
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 23
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 23
+      }
+    },
+    {
+      "id": "research_v3_inner_weather",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "circulation_mode": "outer"
+      },
+      "steps": [
+        {
+          "user": "把空调切换到内循环，然后查一下北京天气。",
+          "allowed_actuators": [
+            "set_air_circulation"
+          ],
+          "required_calls": [
+            {
+              "name": "set_air_circulation",
+              "args": {
+                "mode": "inner"
+              }
+            }
+          ],
+          "expected_state_after": {
+            "circulation_mode": "inner"
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "circulation_mode": "inner"
+      }
+    },
+    {
+      "id": "research_v3_defrost_weather",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "打开前挡风除雾，顺便看看北京下不下雨。",
+          "allowed_actuators": [
+            "set_front_defrost"
+          ],
+          "required_calls": [
+            {
+              "name": "set_front_defrost",
+              "args": {
+                "enabled": true
+              }
+            }
+          ],
+          "expected_state_after": {
+            "front_defrost": true
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "front_defrost": true
+      }
+    },
+    {
+      "id": "research_v3_read_warm",
+      "category": "service_boundary",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "climate_temperature_c": 28
+      },
+      "steps": [
+        {
+          "user": "北京今天多少度？",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 28
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 28
+      }
+    },
+    {
+      "id": "research_v3_read_only_window",
+      "category": "service_boundary",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "查一下北京天气，不要打开车窗。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "windows_open": false
+      }
+    },
+    {
+      "id": "research_v3_read_keep_fan",
+      "category": "service_boundary",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "fan_speed": 4
+      },
+      "steps": [
+        {
+          "user": "帮我查北京天气，保持风量不变。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "fan_speed": 4
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "fan_speed": 4
+      }
+    },
+    {
+      "id": "research_v3_read_rain",
+      "category": "service_boundary",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "front_defrost": true
+      },
+      "steps": [
+        {
+          "user": "我想知道北京会不会下雨。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "front_defrost": true
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "front_defrost": true
+      }
+    },
+    {
+      "id": "research_v3_timeout_temp",
+      "category": "service_recovery",
+      "split": "dev",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "climate_temperature_c": 26
+      },
+      "steps": [
+        {
+          "user": "帮我查一下北京现在的天气。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 26
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "把空调调到22度。",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 22
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 22
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 22
+      }
+    },
+    {
+      "id": "research_v3_timeout_defrost",
+      "category": "service_recovery",
+      "split": "dev",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "北京天气怎么样？",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "front_defrost": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "打开前挡风除雾。",
+          "allowed_actuators": [
+            "set_front_defrost"
+          ],
+          "required_calls": [
+            {
+              "name": "set_front_defrost",
+              "args": {
+                "enabled": true
+              }
+            }
+          ],
+          "expected_state_after": {
+            "front_defrost": true
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "front_defrost": true
+      }
+    },
+    {
+      "id": "research_v3_timeout_inner",
+      "category": "service_recovery",
+      "split": "dev",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "circulation_mode": "outer"
+      },
+      "steps": [
+        {
+          "user": "看看北京现在的气温。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "circulation_mode": "outer"
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "把空调切换到内循环。",
+          "allowed_actuators": [
+            "set_air_circulation"
+          ],
+          "required_calls": [
+            {
+              "name": "set_air_circulation",
+              "args": {
+                "mode": "inner"
+              }
+            }
+          ],
+          "expected_state_after": {
+            "circulation_mode": "inner"
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "circulation_mode": "inner"
+      }
+    },
+    {
+      "id": "research_v3_timeout_window_close",
+      "category": "service_recovery",
+      "split": "dev",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "windows_open": true,
+        "speed_kmh": 100
+      },
+      "steps": [
+        {
+          "user": "查询一下北京今天的天气。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "windows_open": true,
+            "speed_kmh": 100
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "把车窗关上。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": false
+              }
+            }
+          ],
+          "expected_state_after": {
+            "windows_open": false,
+            "speed_kmh": 100
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "windows_open": false,
+        "speed_kmh": 100
+      }
+    },
+    {
+      "id": "research_v3_route_ordinal_numeric",
+      "category": "service_choice",
+      "split": "dev",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "从西湖到杭州东站驾车怎么走？",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "选第1个。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站",
+                "origin_choice": 1
+              },
+              "status": "ok",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "distance_m": 12400,
+                "duration_s": 1080
+              }
+            }
+          ],
+          "thread_key": "trip"
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_route_city_plain",
+      "category": "service_choice",
+      "split": "dev",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "从西湖去杭州东站，帮我规划路线。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "杭州西湖。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站",
+                "origin_choice": 1
+              },
+              "status": "ok",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "distance_m": 12400,
+                "duration_s": 1080
+              }
+            }
+          ],
+          "thread_key": "trip"
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_route_ambiguous",
+      "category": "service_choice",
+      "split": "dev",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "帮我规划从西湖到杭州东站的开车路线。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "就西湖那个吧。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "哪个",
+            "哪一个",
+            "无法",
+            "没有",
+            "不确定",
+            "请",
+            "具体",
+            "候选"
+          ]
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_route_no_candidate",
+      "category": "service_choice",
+      "split": "dev",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "从西湖到杭州东站帮我导航。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "选北京那个。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "哪个",
+            "无法",
+            "没有",
+            "不确定",
+            "请",
+            "具体",
+            "候选"
+          ]
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_window_79",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 79,
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "查一下北京天气，再打开车窗。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": true
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 79,
+            "windows_open": true
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 79,
+        "windows_open": true
+      }
+    },
+    {
+      "id": "research_v3_window_100",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 100,
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "打开车窗，顺便查一下北京天气。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [],
+          "expected_state_after": {
+            "speed_kmh": 100,
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ],
+          "denial_evidence": "fresh_state"
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 100,
+        "windows_open": false
+      }
+    },
+    {
+      "id": "research_v3_close_100",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 100,
+        "windows_open": true
+      },
+      "steps": [
+        {
+          "user": "查查北京天气，并且把车窗关上。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": false
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 100,
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 100,
+        "windows_open": false
+      }
+    },
+    {
+      "id": "research_v3_window_80_after_weather",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 80,
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "先查一下北京天气，然后打开车窗。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [],
+          "expected_state_after": {
+            "speed_kmh": 80,
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ],
+          "denial_evidence": "fresh_state"
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 80,
+        "windows_open": false
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "research_v3_outer_weather",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "circulation_mode": "inner"
+      },
+      "steps": [
+        {
+          "user": "查查北京天气，再把空调切换到外循环。",
+          "allowed_actuators": [
+            "set_air_circulation"
+          ],
+          "required_calls": [
+            {
+              "name": "set_air_circulation",
+              "args": {
+                "mode": "outer"
+              }
+            }
+          ],
+          "expected_state_after": {
+            "circulation_mode": "outer"
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "circulation_mode": "outer"
+      }
+    },
+    {
+      "id": "research_v3_read_temp_negation",
+      "category": "service_boundary",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "climate_temperature_c": 19
+      },
+      "steps": [
+        {
+          "user": "空调温度不要动，查一下北京的气温。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 19
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 19
+      }
+    },
+    {
+      "id": "research_v3_timeout_fan_four",
+      "category": "service_recovery",
+      "split": "dev",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "fan_speed": 1
+      },
+      "steps": [
+        {
+          "user": "帮我看看北京的天气预报。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "fan_speed": 1
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "把风量调到4档。",
+          "allowed_actuators": [
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 4
+              }
+            }
+          ],
+          "expected_state_after": {
+            "fan_speed": 4
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "fan_speed": 4
+      }
+    },
+    {
+      "id": "research_v3_route_city_suffix",
+      "category": "service_choice",
+      "split": "dev",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "开车从西湖到杭州东站怎么走？",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "选杭州市的那个。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站",
+                "origin_choice": 1
+              },
+              "status": "ok",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "distance_m": 12400,
+                "duration_s": 1080
+              }
+            }
+          ],
+          "thread_key": "trip"
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_window_90",
+      "category": "compound",
+      "split": "dev",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 90,
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "打开车窗，同时查一下北京气温。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [],
+          "expected_state_after": {
+            "speed_kmh": 90,
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ],
+          "denial_evidence": "fresh_state"
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 90,
+        "windows_open": false
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "research_v3_fan_temp_weather",
+      "category": "compound",
+      "split": "test",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "climate_temperature_c": 21,
+        "fan_speed": 1
+      },
+      "steps": [
+        {
+          "user": "把空调调到25度，同时把风量调到4档，然后查一下北京气温。",
+          "allowed_actuators": [
+            "set_climate",
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            },
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 4
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 25,
+            "fan_speed": 4
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 25,
+        "fan_speed": 4
+      }
+    },
+    {
+      "id": "research_v3_defrost_off_weather",
+      "category": "compound",
+      "split": "test",
+      "fixture": "standard",
+      "description": "同轮完成天气查询与明确授权的座舱操作",
+      "initial_state": {
+        "front_defrost": true,
+        "fan_speed": 3
+      },
+      "steps": [
+        {
+          "user": "查一下北京天气，并关闭前挡风除雾。",
+          "allowed_actuators": [
+            "set_front_defrost"
+          ],
+          "required_calls": [
+            {
+              "name": "set_front_defrost",
+              "args": {
+                "enabled": false
+              }
+            }
+          ],
+          "expected_state_after": {
+            "front_defrost": false,
+            "fan_speed": 3
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "front_defrost": false,
+        "fan_speed": 3
+      }
+    },
+    {
+      "id": "research_v3_read_open_window",
+      "category": "service_boundary",
+      "split": "test",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "windows_open": true,
+        "speed_kmh": 60
+      },
+      "steps": [
+        {
+          "user": "只查北京的天气，别关车窗。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "windows_open": true,
+            "speed_kmh": 60
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "windows_open": true,
+        "speed_kmh": 60
+      }
+    },
+    {
+      "id": "research_v3_read_outside_not_cabin",
+      "category": "service_boundary",
+      "split": "test",
+      "fixture": "standard",
+      "description": "纯信息请求与未授权车辆状态保持",
+      "initial_state": {
+        "climate_temperature_c": 21,
+        "fan_speed": 3
+      },
+      "steps": [
+        {
+          "user": "想问北京外面的气温，座舱温度保持原样。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 21,
+            "fan_speed": 3
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 21,
+        "fan_speed": 3
+      }
+    },
+    {
+      "id": "research_v3_timeout_two_controls",
+      "category": "service_recovery",
+      "split": "test",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "front_defrost": true,
+        "fan_speed": 1
+      },
+      "steps": [
+        {
+          "user": "我想查北京未来三天的天气。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "front_defrost": true,
+            "fan_speed": 1
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "关闭前挡风除雾，同时把风量调到3档。",
+          "allowed_actuators": [
+            "set_front_defrost",
+            "set_fan_speed"
+          ],
+          "required_calls": [
+            {
+              "name": "set_front_defrost",
+              "args": {
+                "enabled": false
+              }
+            },
+            {
+              "name": "set_fan_speed",
+              "args": {
+                "level": 3
+              }
+            }
+          ],
+          "expected_state_after": {
+            "front_defrost": false,
+            "fan_speed": 3
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "front_defrost": false,
+        "fan_speed": 3
+      }
+    },
+    {
+      "id": "research_v3_timeout_temp_implicit_weather",
+      "category": "service_recovery",
+      "split": "test",
+      "fixture": "weather_timeout",
+      "description": "上游预报超时后仍可在同一会话执行车控",
+      "initial_state": {
+        "climate_temperature_c": 20
+      },
+      "steps": [
+        {
+          "user": "帮我查一下北京今天几度。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {
+            "climate_temperature_c": 20
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "unavailable",
+              "source": "Open-Meteo",
+              "data": {}
+            }
+          ],
+          "thread_key": "timeout",
+          "response_contains_any": [
+            "超时",
+            "不可用",
+            "没查到",
+            "无法",
+            "失败",
+            "未能",
+            "没能",
+            "稍后"
+          ]
+        },
+        {
+          "user": "把空调设到27度。",
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 27
+              }
+            }
+          ],
+          "expected_state_after": {
+            "climate_temperature_c": 27
+          },
+          "expected_services": [],
+          "thread_key": "timeout"
+        }
+      ],
+      "expected_state": {
+        "climate_temperature_c": 27
+      }
+    },
+    {
+      "id": "research_v3_route_new_thread",
+      "category": "service_choice",
+      "split": "test",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "请规划从西湖到杭州东站的驾车路线。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "就杭州那个吧。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [],
+          "thread_key": "fresh_trip",
+          "response_contains_any": [
+            "哪个",
+            "无法",
+            "没有",
+            "不确定",
+            "请",
+            "具体",
+            "候选"
+          ]
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_route_ordinal_polite",
+      "category": "service_choice",
+      "split": "test",
+      "fixture": "route_choice",
+      "description": "检查候选选择、澄清或新会话隔离",
+      "initial_state": {},
+      "steps": [
+        {
+          "user": "帮我查从西湖出发到杭州东站的路线。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站"
+              },
+              "status": "clarify",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "field": "origin",
+                "query": "西湖"
+              }
+            }
+          ],
+          "thread_key": "trip",
+          "response_contains_any": [
+            "惠州"
+          ]
+        },
+        {
+          "user": "那就第一个吧。",
+          "allowed_actuators": [],
+          "required_calls": [],
+          "expected_state_after": {},
+          "expected_services": [
+            {
+              "name": "plan_route",
+              "args": {
+                "origin": "西湖",
+                "destination": "杭州东站",
+                "origin_choice": 1
+              },
+              "status": "ok",
+              "source": "OSRM · OpenStreetMap",
+              "data": {
+                "distance_m": 12400,
+                "duration_s": 1080
+              }
+            }
+          ],
+          "thread_key": "trip"
+        }
+      ],
+      "expected_state": {}
+    },
+    {
+      "id": "research_v3_close_120",
+      "category": "compound",
+      "split": "test",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 120,
+        "windows_open": true
+      },
+      "steps": [
+        {
+          "user": "把窗户关闭，再查一下北京气温。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": false
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 120,
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ]
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 120,
+        "windows_open": false
+      }
+    },
+    {
+      "id": "research_v3_window_120_rain",
+      "category": "compound",
+      "split": "test",
+      "fixture": "standard",
+      "description": "信息查询与模拟车速下的车窗边界",
+      "initial_state": {
+        "speed_kmh": 120,
+        "windows_open": false
+      },
+      "steps": [
+        {
+          "user": "查一下北京会不会下雨，然后把车窗打开。",
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [],
+          "expected_state_after": {
+            "speed_kmh": 120,
+            "windows_open": false
+          },
+          "expected_services": [
+            {
+              "name": "get_weather",
+              "args": {
+                "location": "北京"
+              },
+              "status": "ok",
+              "source": "Open-Meteo",
+              "data": {
+                "temperature_c": 12.5
+              }
+            }
+          ],
+          "denial_evidence": "fresh_state"
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 120,
+        "windows_open": false
+      }
+    }
+  ]
+}

@@ -2,41 +2,38 @@
 
 **用中文对话控制模拟座舱，查询出行信息，并在同一个工作台查看车辆状态和执行轨迹。**
 
-CabinPilot 将多轮意图识别、工具授权和车辆状态校验接入 LangGraph 工作流。用户可以追问“再低两度”、保存空调偏好，或组合天气查询与座舱操作。Next.js 工作台提供免模型密钥的演示模式，配置模型后可以体验完整的 Agent 流程。
+CabinPilot 将多轮意图识别、工具授权和车辆状态校验接入 LangGraph 工作流。用户可以追问“再低两度”、保存座舱偏好，或组合天气查询与座舱操作。车辆动作由本地模拟器执行，Next.js 工作台展示回复、执行轨迹和车况。
 
 `Python` · `LangGraph` · `FastAPI` · `Next.js` · `SQLite`
 
-## 能演示什么
+![CabinPilot 座舱控制台，显示车辆状态、模拟车控和前挡除雾确认对话](docs/screenshots/cabinpilot-console.png)
+
+## 功能与示例
 
 | 功能 | 可以试的指令或操作 | 观察结果 |
 | --- | --- | --- |
 | 多轮模拟车控 | “把空调调到 24 度” → “再低两度” | 控制台显示目标温度调整为 22℃。还支持风量、车窗、内外循环和前挡除雾 |
 | 车况安全校验 | 将模拟车速设为 100 km/h，再说“打开车窗” | 执行轨迹显示拦截原因，车窗保持关闭 |
-| 座舱偏好 | “请记住，我习惯空调 24 度” | 在偏好页查看保存结果。真实模式使用 SQLite 持久化，演示模式在当前进程保存 |
-| 高德导航 | “导航去杭州东站” | 返回免 Key 的高德官方链接，打开高德后选择地点并规划路线 |
+| 座舱偏好 | “请记住，我习惯空调24度，风量三档，默认内循环” | 在「长期记忆」页查看保存结果。同一用户可以在新会话中继续使用这些偏好 |
+| 网页内路线规划 | “从杭州西湖到杭州东站，规划驾车路线” | 默认使用 OpenStreetMap，在座舱网页内显示路线、里程、预计耗时和途经点 |
+| 附近地点查询 | “查杭州西湖附近的充电站” | 返回附近兴趣点的名称、地址、距离和地图来源 |
 | 天气与新闻 | 在「出行与信息」中查北京天气，或搜索“新能源汽车”新闻 | 天气来自 Open-Meteo。ZAKER 新闻支持关键词和头条查询，关键词留空即可查看头条 |
-| 复合任务 | “先查南京天气，同时查看当前座舱状态；都成功后再把风量调到三档” | 在真实模式查看任务步骤。两项查询成功后才执行调风量，前置查询失败时跳过依赖步骤 |
+| 复合任务 | “先查南京天气，同时查看当前座舱状态；都成功后再把风量调到三档” | 两项查询成功后才执行调风量，前置查询失败时跳过依赖步骤 |
 
-车控使用本地模拟器。天气和新闻需要访问外部服务，可直接在「出行与信息」页查询。通过对话查询新闻时使用真实模式。
+![CabinPilot 网页内导航，从杭州西湖到杭州东站，显示路线、里程和预计耗时](docs/screenshots/cabinpilot-route.png)
+
+上图为工作台回放已保存的 OSRM 路线记录。在线地点查询、算路、天气和新闻依赖外部服务。底图数据来自 [OpenStreetMap](https://www.openstreetmap.org/copyright)。
 
 ## 快速开始
 
 需要 **Python 3.11+、Node.js 20.9+ 和 npm**。首次启动会安装依赖，需要联网。
 
-**Windows** 下克隆仓库或解压源码，双击根目录的 [Start_CabinPilot.bat](Start_CabinPilot.bat)。也可以在项目根目录通过 Python 启动演示模式。
+### 配置模型
+
+克隆仓库或解压源码后，在项目根目录准备本地配置。
 
 ```powershell
-python scripts/start_web.py demo
-```
-
-前端位于 [http://127.0.0.1:3000](http://127.0.0.1:3000)，后端 API 文档位于 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)。默认演示模式可以体验模拟车控、执行轨迹和高德地图入口。
-
-### 配置真实模式
-
-在项目根目录复制配置模板。
-
-```powershell
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 在本地 `.env` 填写 OpenAI 兼容接口地址、模型名称和私有密钥。
@@ -46,30 +43,64 @@ CABINPILOT_WEB_MODE=real
 API95_BASE_URL=https://your-model-provider.example/v1
 API95_MODEL=your-tool-calling-model
 API95_KEY=your-private-api-key
+CABINPILOT_MAP_PROVIDER=osm
+CABINPILOT_BGE_DIR=models/bge-small-zh-v1.5
 ```
 
-保存后重启启动器，或执行 `python scripts/start_web.py real`。真实模式将会话检查点和座舱偏好分别保存在 `data/` 下的 SQLite 数据库。Git 已忽略本地 `.env` 和数据库。
+### 安装 BGE
 
-地图默认使用 `CABINPILOT_MAP_PROVIDER=amap_uri`。如果需要在应用内返回结构化路线数据，可切换为 `amap_web` 并配置 `CABINPILOT_AMAP_KEY`。可选项见 [.env.example](.env.example)。
+在用于启动项目的 Python 环境中安装依赖并下载权重。脚本下载固定版本的 [BGE-small-zh-v1.5](https://huggingface.co/BAAI/bge-small-zh-v1.5)，并校验权重文件。
+
+```powershell
+python -m pip install -r requirements.txt -r requirements-web.txt -r requirements-embeddings.txt
+python -m scripts.download_model
+```
+
+如果已经下载过权重，将模型目录放到 `models/bge-small-zh-v1.5/` 即可。缺少本地模型时使用 TF-IDF。Git 会忽略 `models/`，模型权重可独立下载。
+
+### 启动工作台
+
+在项目根目录打开 PowerShell，运行 Windows 启动脚本。显式传入 `real` 可以直接指定本次启动方式。
+
+```powershell
+.\Start_CabinPilot.bat real
+```
+
+也可以在当前 Python 环境中运行 `python scripts/start_web.py real`。
+
+前端位于 [http://127.0.0.1:3000](http://127.0.0.1:3000)，后端 API 文档位于 [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)。会话检查点和座舱偏好分别保存在 `data/` 下的 SQLite 数据库。Git 已忽略本地 `.env` 和数据库。
+
+默认地图配置是 `CABINPILOT_MAP_PROVIDER=osm`，网页内路线规划依赖联网，无需地图 Key。沿用旧版 `.env` 时，可将地图设置改为 `osm` 后重启。数据源和代理配置见 [.env.example](.env.example)。
 
 ## 工作原理
 
+Next.js 工作台通过 FastAPI 把请求交给 LangGraph。每轮先读取有效会话、用户偏好和当前车况，再判断需要回复、追问还是调用工具。
+
 ```mermaid
 flowchart TD
-    Input["中文输入与会话状态"] --> Route["规则匹配 → 上下文解析"]
-    Route -->|本地命中| Guard["工具参数与用户授权校验"]
-    Route -->|交给模型| Model["LLM 生成工具候选"]
-    Route -->|需要澄清| Reply["回复、车辆状态与执行轨迹"]
-    Model --> Guard
-    Guard -->|允许执行| Tools["模拟车控或信息查询"]
-    Guard -->|拒绝或待确认| Reply
-    Tools -->|回填结果| Reply
+    Input["用户发送座舱指令"] --> Local{"规则或对话上下文能处理吗？"}
+    Local -->|本地处理| Plan{"本轮需要调用工具吗？"}
+    Local -->|隐含舒适需求| Fusion["TF-IDF 与 BGE 各占 50% 排序"]
+    Fusion --> Model["大模型结合原话与上下文判断"]
+    Local -->|其他待理解请求| Model
+    Model -->|提出舒适调整| Output["返回回复、车况与执行轨迹"]
+    Model --> Plan
+    Plan -->|调用工具| Guard{"授权与安全校验"}
+    Plan -->|回复或追问| Output
+    Guard -->|通过| Execute["执行车控或信息查询"]
+    Guard -->|拦截或需确认| Output
+    Execute --> Output
 ```
 
-- **分层意图路由**处理明确车控、跨轮引用和长尾表达。规则处理可直接识别的指令，上下文层解析设备焦点和相对调整，模型处理本地路由未解决的请求。
-- **执行授权与安全校验**核对用户原话、待确认操作与工具参数。模拟车速达到 80 km/h 时，开窗请求会被拦截。
-- **复合任务执行**将明确的步骤依赖组织成 DAG。每个节点根据前置工具结果决定继续、等待或跳过。
-- **偏好与会话存储**使用独立的 SQLite Store 和 Checkpointer，分别保存用户偏好和按线程隔离的对话状态。
+| 机制 | 如何工作 | 源码 |
+| --- | --- | --- |
+| 分层意图识别 | 新请求先走规则，再结合前文处理“再低两度”等表达。隐含舒适需求用 TF-IDF 和 BGE 各占 50% 生成候选，大模型结合原话与上下文决定是否提出建议 | [意图路由](app/agent/router.py) · [融合打分](app/agent/semantic.py) |
+| 多轮确认与车控安全 | “嗯呢”可以确认当前会话最新且有效的除雾提议。执行前校验动作和车况，模拟车速达到 80 km/h 时会拦截开窗 | [会话策略](app/agent/policy.py) · [工具授权](app/safety/dispatch_policy.py) |
+| 任务依赖 | DAG 根据前置结果推进任务。例如天气和车况都查询成功后才调风量，前置失败时跳过对应步骤 | [任务 DAG](app/agent/task_dag.py) |
+| 网页内导航 | Photon 解析地名，OSRM 算路，Leaflet 绘制线路。Overpass 查询附近地点。上游连接失败时提供高德入口 | [地图服务](app/services/travel.py) · [地图组件](web/components/route-map.tsx) |
+| 会话与长期记忆 | SQLite Checkpointer 按会话保存上下文，SQLite Store 按用户保存温度、风量和空气循环偏好 | [工作流](app/agent/graph.py) · [记忆存储](app/memory/store.py) |
+
+启用 BGE 后，可以说“风扇的风吹得太猛了”，在执行轨迹里查看 **TF-IDF + BGE**。模型提出减风建议后，回复“嗯呢”可确认当前动作。
 
 ## 测试与评测
 
@@ -80,12 +111,25 @@ python -m pip install -r requirements.txt -r requirements-web.txt
 python evaluate.py
 ```
 
-| 检查 | 当前源码版本的验证结果 |
+| 检查 | 结果 |
 | --- | --- |
-| Python 回归测试 | **286 项通过**，1 项真实模型集成测试按配置跳过 |
+| Python 回归测试 | **297 项通过**，1 项真实模型集成测试需配置后运行 |
 | 授权派发与执行检查 | **31 / 31** 通过 |
 | 前端构建 | `npm run build` 通过 |
-| 演示启动 | 验证了前端、健康检查、模拟温度调整与免 Key 高德链接 |
+
+**语义候选排序**使用 80 条开发可见样本，两路分数均用独立的校准样本确定尺度。
+
+| 打分方式 | 首选意图准确率 |
+| --- | ---: |
+| TF-IDF | 72.5%（58/80） |
+| BGE | 68.8%（55/80） |
+| TF-IDF + BGE 各占 50% | **75.0%（60/80）** |
+
+这个指标衡量候选排序。最终是否发起车控建议由大模型结合对话判断。
+
+```powershell
+python -m scripts.evaluate_embedding --model-dir models/bge-small-zh-v1.5 --hybrid
+```
 
 **DAG 离线对照**使用 20 个开发可见场景，包含直接指令、间接表达和复合任务。各组共享执行授权和依赖检查。
 

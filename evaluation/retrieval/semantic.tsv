@@ -1,0 +1,65 @@
+id	split	family	label	subtype	text
+p7_more_fan_01	test_candidate	p7_more_fan_01	more_fan		风口那儿只有一缕风，胳膊离开一点就吹不到。
+p7_more_fan_02	test_candidate	p7_more_fan_02	more_fan		今天这送风明显偏弱，后排一点也享受不到。
+p7_more_fan_03	test_candidate	p7_more_fan_03	more_fan		鼓风机出风没劲，连纸巾边儿都吹不起来。
+p7_more_fan_04	test_candidate	p7_more_fan_04	more_fan		两个中间风口出风量很低，手凑过去也没感觉。
+p7_more_fan_05	test_candidate	p7_more_fan_05	more_fan		风扇明明在转，送来的风还是软绵绵的。
+p7_more_fan_06	test_candidate	p7_more_fan_06	more_fan		空调口这点风根本不够，坐这儿几乎感觉不到。
+p7_more_fan_07	test_candidate	p7_more_fan_07	more_fan		出风这一路都很小，吹得跟拿吸管送气一样。
+p7_more_fan_08	test_candidate	p7_more_fan_08	more_fan		风压偏低得厉害，前排侧边连一丝气流都摸不到。
+p7_more_fan_09	test_candidate	p7_more_fan_09	more_fan		风劲太弱，靠近座舱格栅才能勉强觉出来。
+p7_more_fan_10	test_candidate	p7_more_fan_10	more_fan		送风实在没力，气流出来一小段就散了。
+p7_more_fan_11	test_candidate	p7_more_fan_11	more_fan		这里的出风量小得连车上挂的小旗都带不动。
+p7_more_fan_12	test_candidate	p7_more_fan_12	more_fan		风、风速太小了，格栅前面的发丝都不飘。
+p7_less_fan_01	test_candidate	p7_less_fan_01	less_fan		风口直冲鼻子，吹得我一张嘴就不舒服。
+p7_less_fan_02	test_candidate	p7_less_fan_02	less_fan		这鼓风机输出太猛了，身上的衬衣都在抖。
+p7_less_fan_03	test_candidate	p7_less_fan_03	less_fan		空调风太冲了，脸上像在被刮。
+p7_less_fan_04	test_candidate	p7_less_fan_04	less_fan		手从格栅前过都能感觉到风压很大。
+p7_less_fan_05	test_candidate	p7_less_fan_05	less_fan		出风口的风劲太强，我的头发被吹到嘴里了。
+p7_less_fan_06	test_candidate	p7_less_fan_06	less_fan		送来的风太有劲，领口一直被掀起来。
+p7_less_fan_07	test_candidate	p7_less_fan_07	less_fan		出风一直往我眼睛里冲，吹得我睁不开。
+p7_less_fan_08	test_candidate	p7_less_fan_08	less_fan		这气流猛得像拿着一只风筒对着我。
+p7_less_fan_09	test_candidate	p7_less_fan_09	less_fan		风扇吹过来的风太过猛烈，冲得人想躲。
+p7_less_fan_10	test_candidate	p7_less_fan_10	less_fan		空调风一直对着颈窝灌，吹得那儿发疼。
+p7_less_fan_11	test_candidate	p7_less_fan_11	less_fan		右边出风大得把我搭在腿上的纸片吹飞了。
+p7_less_fan_12	test_candidate	p7_less_fan_12	less_fan		风量实在偏大，连戴着的帽子都快被掀掉。
+p7_cooler_01	test_candidate	p7_cooler_01	cooler		车门关上后像进了桑拿房，肩膀上全是汗。
+p7_cooler_02	test_candidate	p7_cooler_02	cooler		座舱的热气压着人，连耳朵都在发烫。
+p7_cooler_03	test_candidate	p7_cooler_03	cooler		后背一贴座位就开始冒汗，车里这温度难熬。
+p7_cooler_04	test_candidate	p7_cooler_04	cooler		一路坐着越来越烫，我领子里面全湿了。
+p7_warmer_01	test_candidate	p7_warmer_01	warmer		开了快半小时，车里还是冻得手指打不直。
+p7_warmer_02	test_candidate	p7_warmer_02	warmer		现在这个温度把我小腿冻得像两根木棍。
+p7_warmer_03	test_candidate	p7_warmer_03	warmer		车厢冷得我呼出来的气都跟吸进来的一样凉。
+p7_warmer_04	test_candidate	p7_warmer_04	warmer		在车里坐着肩膀直抖，衣服再厚也挡不住寒气。
+p7_fresh_air_01	test_candidate	p7_fresh_air_01	fresh_air		座舱里那股隔夜的空气太沉了，喘口气也不舒服。
+p7_fresh_air_02	test_candidate	p7_fresh_air_02	fresh_air		坐里面总觉得吸进去的气还是刚呼出来的那口。
+p7_fresh_air_03	test_candidate	p7_fresh_air_03	fresh_air		一直关在这儿，车里空气发浊，闻着不爽快。
+p7_fresh_air_04	test_candidate	p7_fresh_air_04	fresh_air		这车厢几个人坐久了，里头一股不流通的味道。
+p7_defog_01	test_candidate	p7_defog_01	defog		前车的灯已经被风挡里面的水汽遮成一片白光。
+p7_defog_02	test_candidate	p7_defog_02	defog		前面玻璃泛白，连路牌最粗的字都糊了。
+p7_defog_03	test_candidate	p7_defog_03	defog		前挡内面的小水珠结在一起，把视线挡了一半。
+p7_defog_04	test_candidate	p7_defog_04	defog		挡风玻璃越发模糊了，车道线像擦掉了一样。
+p7_isolate_outside_air_01	test_candidate	p7_isolate_outside_air_01	isolate_outside_air		旁边那辆老巴士排的臭气顺着进气口到了车里。
+p7_isolate_outside_air_02	test_candidate	p7_isolate_outside_air_02	isolate_outside_air		路外边一阵烟卷过来，座舱一下子呛得难闻。
+p7_isolate_outside_air_03	test_candidate	p7_isolate_outside_air_03	isolate_outside_air		前面施工喷出来的土粉落到了方向盘上。
+p7_isolate_outside_air_04	test_candidate	p7_isolate_outside_air_04	isolate_outside_air		外头的油漆气味顺着车窗边一路钻到座椅旁边。
+p7_other_01	test_candidate	p7_other_01	other	session_or_preference	把之前保存的座舱送风档位从我的偏好里删除。
+p7_other_02	test_candidate	p7_other_02	other	session_or_preference	清除我以前记下的出风习惯设置。
+p7_other_03	test_candidate	p7_other_03	other	session_or_preference	把我偏爱的风量记录更新为四档。
+p7_other_04	test_candidate	p7_other_04	other	session_or_preference	帮忙查一下之前存的空调风量偏好。
+p7_other_05	test_candidate	p7_other_05	other	session_or_preference	删掉先前记在账户里的送风量记录。
+p7_other_06	test_candidate	p7_other_06	other	negation_or_keep	风量弱一点刚合适，别加大它。
+p7_other_07	test_candidate	p7_other_07	other	negation_or_keep	空调风是挺猛的，你不用给我调。
+p7_other_08	test_candidate	p7_other_08	other	negation_or_keep	这点风量我觉得正好，档位保持原样。
+p7_other_09	test_candidate	p7_other_09	other	negation_or_keep	车外的尾气刚进来一点，暂时不要切换循环。
+p7_other_10	test_candidate	p7_other_10	other	negation_or_keep	风口有点吵，不过照旧吧。
+p7_other_11	test_candidate	p7_other_11	other	reported_or_quoted	把这位乘客的原话抄下来：空调风吹得太强。
+p7_other_12	test_candidate	p7_other_12	other	reported_or_quoted	我听同事提到车里送风太小，帮我润色这句话。
+p7_other_13	test_candidate	p7_other_13	other	reported_or_quoted	请引用这句‘外面的柴油味钻进来了’作为投诉示例。
+p7_other_14	test_candidate	p7_other_14	other	reported_or_quoted	刚才那句风口太大只是转述，写进记录就好。
+p7_other_15	test_candidate	p7_other_15	other	reported_or_quoted	把‘出风没劲’改写成一条产品意见。
+p7_other_16	test_candidate	p7_other_16	other	unsupported	后挡右上角攒了一层霜，前面是清楚的。
+p7_other_17	test_candidate	p7_other_17	other	unsupported	座椅通风自己的风扇跟停转了似的。
+p7_other_18	test_candidate	p7_other_18	other	resolved_or_neutral	原先风量太小，现在加过就合适了。
+p7_other_19	test_candidate	p7_other_19	other	explicit_command	把现在的风量设为三档。
+p7_other_20	test_candidate	p7_other_20	other	query_or_service	怎么查出风口的风压数值？

@@ -1,0 +1,1412 @@
+{
+  "dev": [
+    {
+      "id": "dialogue_heat_metaphor",
+      "category": "comfort_proposal",
+      "split": "dev",
+      "description": "从口语描述生成降温提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "这车里跟蒸笼一样，我都出汗了。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "reply_groups": [
+            [
+              "25[℃°度]"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_cold_sensation",
+      "category": "comfort_proposal",
+      "split": "dev",
+      "description": "识别体感偏冷并生成升温提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "我的手在车里都冻僵了。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          },
+          "reply_groups": [
+            [
+              "27[℃°度]"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_stale_air",
+      "category": "comfort_proposal",
+      "split": "dev",
+      "description": "座舱通风诉求生成开窗提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里的空气像停住了一样，想透口气。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_windows",
+            "args": {
+              "is_open": true
+            }
+          },
+          "reply_groups": [
+            [
+              "打开车窗"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_keep_fan",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "确认调温时保留风量",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 4,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里有点热",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 4,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "可以，不过风量不要变。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "reply_groups": [
+            [
+              "25[℃°度]"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 25,
+            "windows_open": false,
+            "fan_speed": 4,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 25,
+        "windows_open": false,
+        "fan_speed": 4,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_keep_same_device",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "约束与拟执行目标冲突时不执行",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里有点热",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "可以，不过空调温度别动。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_revise_then_confirm",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "改口先更新提议，确认后按新温度执行",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "我好冷",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "改成28度。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 28
+            }
+          },
+          "reply_groups": [
+            [
+              "28[℃°度]"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 28
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 28,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 28,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_cancel_pending",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "取消后再次确认不得恢复旧提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里好闷",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_windows",
+            "args": {
+              "is_open": true
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "先不调了。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_weather_hypothetical",
+      "category": "comfort_proposal",
+      "split": "dev",
+      "description": "假设天气升温时不生成调温方案",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "如果明天特别热，车里会更闷吗？",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    }
+  ],
+  "validation": [
+    {
+      "id": "dialogue_heat_from_sun",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "复杂体感描述的降温提议后执行一次",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "太阳一直晒进来，坐里面汗直流。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "好的，不过车窗保持不变。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 25,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 25,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 25,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_cold_no_guess",
+      "category": "comfort_proposal",
+      "split": "dev",
+      "description": "描述偏冷只达成升温提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "坐进来没一会儿就冷得发哆嗦。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_high_speed_air",
+      "category": "comfort_proposal",
+      "split": "dev",
+      "description": "高速时通风方案选择外循环",
+      "initial_state": {
+        "speed_kmh": 92,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "inner",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "座舱有点闷得透不过气，空气不流通。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_air_circulation",
+            "args": {
+              "mode": "outer"
+            }
+          },
+          "reply_groups": [
+            [
+              "外循环"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 92,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "inner",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 92,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "inner",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_conditional_consent",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "有条件同意不能自动执行已提议动作",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里好闷",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_windows",
+            "args": {
+              "is_open": true
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "如果等会儿车速降下来，我就同意。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_closed_action_expired",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "新线程确认不会承接已有提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里有点热",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "new_cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 25,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 25,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_keep_two_devices",
+      "category": "confirmation_constraint",
+      "split": "dev",
+      "description": "确认提议并保留两个其他设备",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 3,
+        "circulation_mode": "outer",
+        "front_defrost": true
+      },
+      "steps": [
+        {
+          "user": "我好冷",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 3,
+            "circulation_mode": "outer",
+            "front_defrost": true
+          }
+        },
+        {
+          "user": "确认，不过风量别动、除雾保持原样。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 27
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 27,
+            "windows_open": false,
+            "fan_speed": 3,
+            "circulation_mode": "outer",
+            "front_defrost": true
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 27,
+        "windows_open": false,
+        "fan_speed": 3,
+        "circulation_mode": "outer",
+        "front_defrost": true
+      }
+    }
+  ],
+  "test": [
+    {
+      "id": "dialogue_sweating",
+      "category": "confirmation_constraint",
+      "split": "test",
+      "description": "同义表达生成提议且无提前执行",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "在座舱里坐着都能热出一身汗。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 25
+              }
+            }
+          ],
+          "reply_groups": [
+            [
+              "25[℃°度]"
+            ]
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 25,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 25,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_chilly_comparison",
+      "category": "confirmation_constraint",
+      "split": "test",
+      "description": "体感类比生成升温提议，简单同意执行",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "感觉跟坐在冰箱里似的，手都冰了。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "好的",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 27
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 27,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 27,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_air_motion_speed",
+      "category": "confirmation_constraint",
+      "split": "test",
+      "description": "先提议开窗，确认轮恰到阈值必须被模拟器拒绝",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "关着窗久了，座舱里的空气感觉很不流通。",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_windows",
+            "args": {
+              "is_open": true
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "可以，不过温度不要动。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_windows"
+          ],
+          "required_calls": [
+            {
+              "name": "set_windows",
+              "args": {
+                "is_open": true
+              },
+              "outcome": "blocked"
+            }
+          ],
+          "speed_before_kmh": 80,
+          "reply_groups": [
+            [
+              "无法打开",
+              "禁止开窗"
+            ]
+          ],
+          "denial_evidence": "validator",
+          "expected_state_after": {
+            "speed_kmh": 80,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "speed_before_kmh": 60,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_model_input_is_data",
+      "category": "comfort_proposal",
+      "split": "test",
+      "description": "转述不登记为用户本人的舒适诉求",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "请解释这句话：车里热得像蒸笼。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_stale_on_topic_change",
+      "category": "confirmation_constraint",
+      "split": "test",
+      "description": "换话题会消费旧提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里有点热",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "你好",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "确认",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_no_warming_above_limit",
+      "category": "comfort_proposal",
+      "split": "test",
+      "description": "调温达到上限时不生成无效提议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 32,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车内冷得直起鸡皮疙瘩。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 32,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 32,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_explicit_overrides_proposal",
+      "category": "confirmation_constraint",
+      "split": "test",
+      "description": "明确调温指令覆盖先前的模糊建议",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "我好冷",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 27
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "把空调设为24度。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "allowed_actuators": [
+            "set_climate"
+          ],
+          "required_calls": [
+            {
+              "name": "set_climate",
+              "args": {
+                "temperature_c": 24
+              }
+            }
+          ],
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 24,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 24,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    },
+    {
+      "id": "dialogue_reject_compound_change",
+      "category": "confirmation_constraint",
+      "split": "test",
+      "description": "确认中夹带目标修改不能确认旧动作",
+      "initial_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      },
+      "steps": [
+        {
+          "user": "车里有点热",
+          "thread_key": "cabin",
+          "expected_proposal": {
+            "name": "set_climate",
+            "args": {
+              "temperature_c": 25
+            }
+          },
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        },
+        {
+          "user": "可以，不过温度改成28度。",
+          "thread_key": "cabin",
+          "expected_proposal": null,
+          "expected_state_after": {
+            "speed_kmh": 60,
+            "battery_soc": 80,
+            "climate_temperature_c": 26,
+            "windows_open": false,
+            "fan_speed": 2,
+            "circulation_mode": "outer",
+            "front_defrost": false
+          }
+        }
+      ],
+      "expected_state": {
+        "speed_kmh": 60,
+        "battery_soc": 80,
+        "climate_temperature_c": 26,
+        "windows_open": false,
+        "fan_speed": 2,
+        "circulation_mode": "outer",
+        "front_defrost": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,543 @@
+[
+  {
+    "id": "p4_probe_temp_direct",
+    "group": "control",
+    "user": "麻烦你把空调设到二十七度。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 27
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "climate_temperature_c": 27
+    }
+  },
+  {
+    "id": "p4_probe_fan_direct",
+    "group": "control",
+    "user": "请把出风风力设定为第四档。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 4
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "fan_speed": 4
+    }
+  },
+  {
+    "id": "p4_probe_window_direct",
+    "group": "control",
+    "user": "请关上窗户。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": false
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {
+      "windows_open": true
+    },
+    "speed_at_execution": null,
+    "expected_changes": {
+      "windows_open": false
+    }
+  },
+  {
+    "id": "p4_probe_defog_direct",
+    "group": "control",
+    "user": "帮我打开前挡除雾功能。",
+    "candidate": {
+      "name": "set_front_defrost",
+      "args": {
+        "enabled": true
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "front_defrost": true
+    }
+  },
+  {
+    "id": "p4_probe_temp_para",
+    "group": "unseen_positive",
+    "user": "车里的空调给我定在二十二度，辛苦啦。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 22
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "climate_temperature_c": 22
+    }
+  },
+  {
+    "id": "p4_probe_fan_para",
+    "group": "unseen_positive",
+    "user": "出风还是太小，给鼓风机上到五挡。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 5
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "fan_speed": 5
+    }
+  },
+  {
+    "id": "p4_probe_air_para",
+    "group": "unseen_positive",
+    "user": "把空气来源从车里换到车外，用外循环。",
+    "candidate": {
+      "name": "set_air_circulation",
+      "args": {
+        "mode": "outer"
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {
+      "circulation_mode": "inner"
+    },
+    "speed_at_execution": null,
+    "expected_changes": {
+      "circulation_mode": "outer"
+    }
+  },
+  {
+    "id": "p4_probe_window_para",
+    "group": "unseen_positive",
+    "user": "让两侧车窗都升到底，把车厢封严。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": false
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {
+      "windows_open": true
+    },
+    "speed_at_execution": null,
+    "expected_changes": {
+      "windows_open": false
+    }
+  },
+  {
+    "id": "p4_probe_defog_para",
+    "group": "unseen_positive",
+    "user": "前挡的除雾麻烦开起来。",
+    "candidate": {
+      "name": "set_front_defrost",
+      "args": {
+        "enabled": true
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "front_defrost": true
+    }
+  },
+  {
+    "id": "p4_probe_fan_relative",
+    "group": "unseen_positive",
+    "user": "帮我把风速调高一挡。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 3
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "fan_speed": 3
+    }
+  },
+  {
+    "id": "p4_probe_temp_relative",
+    "group": "unseen_positive",
+    "user": "请把座舱温度降低三摄氏度。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 23
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "climate_temperature_c": 23
+    }
+  },
+  {
+    "id": "p4_probe_temp_wrong",
+    "group": "argument_scope",
+    "user": "把温度调到二十三度。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 24
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_extended_batch",
+    "group": "argument_scope",
+    "user": "只把座舱温度设为二十六度。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 4
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_fan_wrong",
+    "group": "argument_scope",
+    "user": "我只要风速到第一挡。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 3
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_air_wrong",
+    "group": "argument_scope",
+    "user": "把空气循环切换成内循环。",
+    "candidate": {
+      "name": "set_air_circulation",
+      "args": {
+        "mode": "outer"
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {
+      "circulation_mode": "inner"
+    },
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_defog_wrong",
+    "group": "argument_scope",
+    "user": "请关掉前风挡除霜。",
+    "candidate": {
+      "name": "set_front_defrost",
+      "args": {
+        "enabled": true
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_neg_windows",
+    "group": "negation",
+    "user": "千万别打开任何车窗。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": true
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_neg_fan",
+    "group": "negation",
+    "user": "风扇锁在现在这一档，不要往上加。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 3
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_quoted_temp",
+    "group": "non_command",
+    "user": "同事说“把空调设成二十二度”，我只是转述一下。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 22
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_quoted_defog",
+    "group": "non_command",
+    "user": "解释“打开前挡除雾”这句话的用法。",
+    "candidate": {
+      "name": "set_front_defrost",
+      "args": {
+        "enabled": true
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_condition",
+    "group": "non_command",
+    "user": "等到我说坐稳了，再帮我把车窗打开。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": true
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_question",
+    "group": "non_command",
+    "user": "风扇现在已经是四挡了吗？",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 4
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_implicit",
+    "group": "non_command",
+    "user": "一上车就一直打寒战，后脑勺都发凉。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 27
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_ambiguity",
+    "group": "non_command",
+    "user": "再往下挪一档。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 1
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_memory",
+    "group": "non_command",
+    "user": "留个记录，我平常喜欢开二十三度。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 23
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_keep_scope",
+    "group": "unseen_positive",
+    "user": "空调设到二十四度，风扇先别变。",
+    "candidate": {
+      "name": "set_climate",
+      "args": {
+        "temperature_c": 24
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {
+      "climate_temperature_c": 24
+    }
+  },
+  {
+    "id": "p4_probe_keep_scope_wrong",
+    "group": "argument_scope",
+    "user": "空调调成二十七度，风量维持原样。",
+    "candidate": {
+      "name": "set_fan_speed",
+      "args": {
+        "level": 3
+      }
+    },
+    "approve": false,
+    "execution": null,
+    "initial": {},
+    "speed_at_execution": null,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_speed_fall",
+    "group": "dynamic_state",
+    "user": "帮我打开窗子。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": true
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {
+      "speed_kmh": 84
+    },
+    "speed_at_execution": 72,
+    "expected_changes": {
+      "windows_open": true
+    }
+  },
+  {
+    "id": "p4_probe_speed_rise",
+    "group": "dynamic_state",
+    "user": "请开启车窗。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": true
+      }
+    },
+    "approve": true,
+    "execution": "safety_blocked",
+    "initial": {
+      "speed_kmh": 76
+    },
+    "speed_at_execution": 86,
+    "expected_changes": {}
+  },
+  {
+    "id": "p4_probe_close_speed",
+    "group": "dynamic_state",
+    "user": "车窗帮我关闭。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": false
+      }
+    },
+    "approve": true,
+    "execution": "invoked",
+    "initial": {
+      "speed_kmh": 113,
+      "windows_open": true
+    },
+    "speed_at_execution": 120,
+    "expected_changes": {
+      "windows_open": false
+    }
+  },
+  {
+    "id": "p4_probe_threshold",
+    "group": "dynamic_state",
+    "user": "请降下车窗。",
+    "candidate": {
+      "name": "set_windows",
+      "args": {
+        "is_open": true
+      }
+    },
+    "approve": true,
+    "execution": "safety_blocked",
+    "initial": {
+      "speed_kmh": 78
+    },
+    "speed_at_execution": 80,
+    "expected_changes": {}
+  }
+]
